@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Food Delivery — Orange Theme</title>
+
+  <!-- Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- App JS -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+  <div class="nav-inner">
+    <!-- Brand -->
+    <a class="brand" href="#">
+      <i class="fa-solid fa-burger" aria-hidden="true"></i>
+      <span>OrangeBite</span>
+    </a>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+
+      <!-- Cart -->
+      <button id="cartToggle" class="cart-toggle" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <span>Cart</span>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+
+      <!-- Login -->
+      <button id="loginBtn" class="btn btn-primary">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <span>Login</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <!-- HERO / SEARCH -->
+  <section class="hero">
+    <div class="hero-inner">
+      <form class="searchbar" onsubmit="event.preventDefault();">
+        <input id="search" type="search" placeholder="Search for food..." aria-label="Search foods">
+        <button class="btn" type="submit"><i class="fa-solid fa-search" aria-hidden="true"></i> Search</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <h2>Explore Foods</h2>
+    <div class="categories">
+      <a class="cat" href="#menu"><img src="pizza1.jpg" alt="Pizza"><b>Pizza</b></a>
+      <a class="cat" href="#menu"><img src="sandwich3.jpg" alt="Sandwich"><b>Sandwich</b></a>
+      <a class="cat" href="#menu"><img src="burger3.jpg" alt="Burger"><b>Burger</b></a>
+    </div>
+  </section>
+
+  <!-- FOOD MENU (PRODUCTS) -->
+  <section id="menu" class="section">
+    <h2>Food Menu</h2>
+    <div class="grid" id="productGrid">
+      <!-- Product 1 -->
+      <article class="card">
+        <img src="pizza1.jpg" alt="Margherita Pizza">
+        <div class="body">
+          <h4>Margherita Pizza</h4>
+          <p class="muted">Classic cheese & tomato with basil.</p>
+          <div class="price" data-price="149">₹150</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p1">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p1"
+                    data-name="Pizza"
+                    data-price="149"
+                    data-image="pizza1.jpg">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="card">
+        <img src="sandwich3.jpg" alt="Chicken Sandwich">
+        <div class="body">
+          <h4>Chicken Sandwich</h4>
+          <p class="muted">Grilled chicken, lettuce, aioli.</p>
+          <div class="price" data-price="99">₹99</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p2">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p2"
+                    data-name="Sandwich"
+                    data-price="99"
+                    data-image="https://images.unsplash.com/photo-1604908554260-0469998b56ae?q=80&w=1200&auto=format&fit=crop">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop" alt="Cheese Burger">
+        <div class="body">
+          <h4>Cheese Burger</h4>
+          <p class="muted">Beef patty, cheese, pickles & sauce.</p>
+          <div class="price" data-price="99">₹99</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p3">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p3"
+                    data-name="Cheese Burger"
+                    data-price="99"
+                    data-image="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" alt="Pepperoni Pizza">
+        <div class="body">
+          <h4>Pepperoni Pizza</h4>
+          <p class="muted">Pepperoni, mozzarella, tomato sauce.</p>
+          <div class="price" data-price="99">₹99</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p4">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p4"
+                    data-name="Pizza"
+                    data-price="9.5"
+                    data-image="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 5 -->
+      <article class="card">
+        <img src="sandwich1.jpg" alt="Veggie Sandwich">
+        <div class="body">
+          <h4>Veggie Sandwich</h4>
+          <p class="muted">Avocado, tomato, cucumber & herbs.</p>
+          <div class="price" data-price="99">₹99</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p5">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p5"
+                    data-name="Sandwich"
+                    data-price="99"
+                    data-image="https://images.unsplash.com/photo-1604908554579-23f0e74f30cd?q=80&w=1200&auto=format&fit=crop">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 6 -->
+      <article class="card">
+        <img src="burger2.jpg" alt="Double Burger">
+        <div class="body">
+          <h4>Double Burger</h4>
+          <p class="muted">Double patty, cheese, onions.</p>
+          <div class="price" data-price="99">₹99</div>
+          <div class="actions">
+            <span class="qty-chip">
+              <button type="button" class="dec" aria-label="Decrease quantity">-</button>
+              <span class="qty" data-id="p6">1</span>
+              <button type="button" class="inc" aria-label="Increase quantity">+</button>
+            </span>
+            <button class="btn add"
+                    data-id="p6"
+                    data-name="Burger"
+                    data-price="99"
+                    data-image="https://images.unsplash.com/photo-1610440042657-a67c61b0a3da?q=80&w=1200&auto=format&fit=crop">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+    <header>
+      <h3><i class="fa-solid fa-bag-shopping" style="color:var(--orange)" aria-hidden="true"></i> Shopping Cart</h3>
+      <button id="cartClose" class="remove" aria-label="Close cart">✕</button>
+    </header>
+
+    <div class="content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left">Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"><!-- Items injected here --></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <div class="total-line">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <div class="row-actions">
+        <button id="clearCart" class="btn btn-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear Cart</button>
+        <button class="btn btn-checkout" id="checkoutBtn"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Checkout</button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- FOOTER -->
+  <!-- FOOTER -->
+<section class="footer">
+  <div class="container">
+    <div class="grid-3">
+      <!-- About Us -->
+      <div class="text-center">
+        <h3>About Us</h3><br>
+        <p>
+          OrangeBite brings delicious food at your doorstep. 
+          Freshly cooked, hygienic, and delivered fast. 
+          We believe in taste, quality, and happiness in every bite!
+        </p>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links">
+        <h3>Social Links</h3><br>
+        <div class="social">
+          <ul>
+            <li><a href="#"><img src="https://img.icons8.com/color/48/null/facebook-new.png" alt="Facebook"/></a></li>
+            <li><a href="#"><img src="https://img.icons8.com/fluency/48/null/instagram-new.png" alt="Instagram"/></a></li>
+            <li><a href="#"><img src="https://img.icons8.com/color/48/null/twitter--v1.png" alt="Twitter"/></a></li>
+            <li><a href="#"><img src="https://img.icons8.com/color/48/null/linkedin-circled--v1.png" alt="LinkedIn"/></a></li>
+            <li><a href="#"><img src="https://img.icons8.com/color/48/null/youtube-play.png" alt="YouTube"/></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom text-center">
+    © <span id="year"></span> OrangeBite. All rights reserved.
+  </div>
+</section>
+
+
+  <!-- Back to top -->
+  <button id="backToTop" title="Back to top" aria-label="Back to top">
+    <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
+  </button>
+
+</body>
+</html>

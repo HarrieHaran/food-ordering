@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff7f0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    .confirmation-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 { color: orange; }
+    .order-details {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .order-details table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .order-details th, .order-details td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    .order-details th {
+      background: #ffe3cc;
+    }
+    .btn-home {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: orange;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-box">
+    <h1>🎉 Thank You for Your Order!</h1>
+    <p>Your order has been placed successfully.</p>
+    <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+    <p><strong>Estimated Delivery:</strong> <span id="deliveryDate"></span></p>
+
+    <div class="order-details">
+      <h3>Order Summary</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="orderItems"></tbody>
+        <tfoot>
+          <tr>
+            <th colspan="2">Total</th>
+            <th id="orderTotal"></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <a href="index.html" class="btn-home">Back to Shop</a>
+  </div>
+
+  <script>
+    // Generate Random Order ID
+    function generateOrderId() {
+      return "ORD" + Math.floor(Math.random() * 1000000);
+    }
+
+    // Estimated Delivery Date (today + 5 days)
+    function getDeliveryDate() {
+      const today = new Date();
+      today.setDate(today.getDate() + 5);
+      return today.toDateString();
+    }
+
+    // Load Cart from LocalStorage
+    function loadOrderSummary() {
+      const orderDetails = JSON.parse(localStorage.getItem("orderDetails")) || {};
+    const cart = orderDetails.cart || [];
+
+      const orderItems = document.getElementById("orderItems");
+      const orderTotal = document.getElementById("orderTotal");
+
+      let total = 0;
+      orderItems.innerHTML = "";
+
+      cart.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>₹${(item.price * item.qty).toFixed(2)}</td>
+        `;
+        orderItems.appendChild(row);
+        total += item.price * item.qty;
+      });
+
+      orderTotal.textContent = "₹" + total.toFixed(2);
+    }
+
+    // Populate Data
+    document.getElementById("orderId").textContent = generateOrderId();
+    document.getElementById("deliveryDate").textContent = getDeliveryDate();
+    loadOrderSummary();
+
+    // Clear Cart After Order
+    localStorage.removeItem("cart");
+  </script>
+</body>
+</html>
